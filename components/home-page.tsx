@@ -92,6 +92,7 @@ export function HomePage({ initialCode = '' }: HomePageProps) {
       saveParticipantIdentity({
         sessionCode: response.session.code,
         participantId: response.participantId,
+        publicParticipantId: response.publicParticipantId,
         name: createName.trim()
       });
 
@@ -118,6 +119,7 @@ export function HomePage({ initialCode = '' }: HomePageProps) {
       saveParticipantIdentity({
         sessionCode: response.session.code,
         participantId: response.participantId,
+        publicParticipantId: response.publicParticipantId,
         name: joinName.trim()
       });
 

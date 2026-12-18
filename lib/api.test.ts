@@ -58,6 +58,7 @@ describe('api helpers', () => {
         new Response(
           JSON.stringify({
             participantId: 'p1',
+            publicParticipantId: 'public1',
             session: {
               code: 'ABC123',
               revealed: false,
@@ -118,6 +119,7 @@ describe('api helpers', () => {
         new Response(
           JSON.stringify({
             participantId: 'p2',
+            publicParticipantId: 'public2',
             session: {
               code: 'ABC123',
               revealed: false,

@@ -103,7 +103,8 @@ describe('SessionPage copy link', () => {
   it('copies the full share URL (origin + session path) when clicking "Copier"', async () => {
     getParticipantIdentityMock.mockReturnValue({
       sessionCode: 'ABC123',
-      participantId: 'participant_1',
+      participantId: 'private',
+      publicParticipantId: 'participant_1',
       name: 'Maxime'
     });
     getSessionMock.mockResolvedValue({

@@ -92,7 +92,8 @@ describe('HomePage flow', () => {
 
   it('creates a session from the custom deck and persists the participant identity', async () => {
     createSessionMock.mockResolvedValue({
-      participantId: 'participant_123',
+      participantId: 'private',
+      publicParticipantId: 'participant_123',
       session: {
         code: 'abc123',
         revealed: false,
@@ -135,7 +136,8 @@ describe('HomePage flow', () => {
     });
     expect(saveParticipantIdentityMock).toHaveBeenCalledWith({
       sessionCode: 'abc123',
-      participantId: 'participant_123',
+      participantId: 'private',
+      publicParticipantId: 'participant_123',
       name: 'Maxime'
     });
     expect(routerMock.push).toHaveBeenCalledWith('/session/abc123');
@@ -143,7 +145,8 @@ describe('HomePage flow', () => {
 
   it('creates a session with the group typed in the group field', async () => {
     createSessionMock.mockResolvedValue({
-      participantId: 'participant_123',
+      participantId: 'private',
+      publicParticipantId: 'participant_123',
       session: {
         code: 'abc123',
         revealed: false,

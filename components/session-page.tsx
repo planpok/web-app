@@ -78,7 +78,7 @@ export function SessionPage({ code }: SessionPageProps) {
         }
 
         const isStillParticipant = nextSession.participants.some(
-          (participant) => participant.id === identity.participantId
+          (participant) => participant.id === identity.publicParticipantId
         );
 
         if (!isStillParticipant) {
@@ -114,7 +114,7 @@ export function SessionPage({ code }: SessionPageProps) {
       setSession(nextSession);
 
       const isStillParticipant = nextSession.participants.some(
-        (participant) => participant.id === identity.participantId
+        (participant) => participant.id === identity.publicParticipantId
       );
 
       if (!isStillParticipant) {
@@ -140,7 +140,7 @@ export function SessionPage({ code }: SessionPageProps) {
       return null;
     }
 
-    return session.participants.find((participant) => participant.id === identity.participantId) ?? null;
+    return session.participants.find((participant) => participant.id === identity.publicParticipantId) ?? null;
   }, [identity, session]);
 
   useEffect(() => {
@@ -283,7 +283,7 @@ export function SessionPage({ code }: SessionPageProps) {
         {session?.participants.map((participant) => (
           <article
             className={
-              participant.id === identity.participantId
+              participant.id === identity.publicParticipantId
                 ? 'participant-row current-user'
                 : 'participant-row'
             }
@@ -297,7 +297,7 @@ export function SessionPage({ code }: SessionPageProps) {
                   {participant.isOwner ? <span className="owner-pill">Owner</span> : null}
                 </div>
                 <span className="muted-text">
-                  {participant.id === identity.participantId ? 'Vous' : 'Participant'}
+                  {participant.id === identity.publicParticipantId ? 'Vous' : 'Participant'}
                 </span>
                 {participantGroupNameById.has(participant.id) ? (
                   <span className="participant-group">{participantGroupNameById.get(participant.id)}</span>
@@ -308,7 +308,7 @@ export function SessionPage({ code }: SessionPageProps) {
             <div className="vote-state emphasized">
               {session?.revealed ? (
                 <span className="revealed-vote compact">{participant.vote ?? '—'}</span>
-              ) : participant.id === identity.participantId && selectedCard ? (
+              ) : participant.id === identity.publicParticipantId && selectedCard ? (
                 <div className="personal-vote-state">
                   <span className="personal-vote-label">Votre vote</span>
                   <span className="revealed-vote compact pending">{selectedCard}</span>

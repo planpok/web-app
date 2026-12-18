@@ -1,6 +1,7 @@
 export type StoredParticipantIdentity = {
   sessionCode: string;
   participantId: string;
+  publicParticipantId: string;
   name: string;
 };
 

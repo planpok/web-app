@@ -24,6 +24,7 @@ export type SessionView = {
 };
 
 export type SessionParticipantResponse = {
+  publicParticipantId: string;
   participantId: string;
   session: SessionView;
 };
